@@ -3,8 +3,6 @@
 let unityInstance = null;
 let isSoundEnabled = false;
 let currentPosition, controlsOffset, separationSpace;
-let urlGuardaChuva = "https://www.google.com/";
-let urlQuestionario = "https://www.google.com/";
 
 const controlsContainer = document.querySelector(".controls-container");
 const fullscreenBtn = document.getElementById("fullscreen-btn");
@@ -412,8 +410,6 @@ function AbrirGuardaChuva() {
     window.parent.postMessage({ tipo: "simulacao-concluida" }, "*");
     return;
   }
-  // Aberto sozinho: comportamento original
-  window.open(urlGuardaChuva, "_blank").focus();
 }
 
 function AbrirQuestionario() {
@@ -421,5 +417,5 @@ function AbrirQuestionario() {
   // e volta para a página do equipamento.
 
   // Aberto sozinho: comportamento original
-  window.open(urlQuestionario, "_blank").focus();
+  
 }
