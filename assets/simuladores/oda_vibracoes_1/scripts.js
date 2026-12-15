@@ -1,7 +1,7 @@
 // scripts.js
 
 let unityInstance = null;
-let isSoundEnabled = false;
+let isSoundEnabled = true;
 let currentPosition, controlsOffset, separationSpace;
 
 const controlsContainer = document.querySelector(".controls-container");
