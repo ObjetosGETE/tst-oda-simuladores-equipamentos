@@ -277,7 +277,7 @@ function toggleSound() {
 }
 
 function updateSoundIcon() {
-  soundBtn.classList.toggle("sound-on", !isSoundEnabled);
+  soundBtn.classList.toggle("sound-on", isSoundEnabled);
   if (isSoundEnabled) {
     soundBtn.setAttribute("aria-label", "Mutar som");
     soundBtn.setAttribute("aria-pressed", "true");
@@ -386,9 +386,11 @@ function loadUnity() {
     )
       .then((instance) => {
         unityInstance = instance;
-        if (!isSoundEnabled) {
-          unityInstance.SendMessage("AudioManager", "SetMute", 1);
-        }
+        unityInstance.SendMessage(
+          "AudioManager",
+          "SetMute",
+          isSoundEnabled ? 0 : 1,
+        );
         const loadingBar = document.getElementById("loadingBar");
         if (loadingBar) loadingBar.classList.add("is-hidden");
         resizeCanvas();
