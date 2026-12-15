@@ -9,11 +9,28 @@
 /* Estilos para os botões de controle agrupados  */
 /* --------------------------------------------- */
 .controls-container {
+    position: fixed;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
     z-index: 2; /* acima do canvas */
     background-color: #fff !important;
     padding: 9px !important;
     border-radius: 5px !important;
-  box-shadow: 0 4px 3px #3333 !important;
+    box-shadow: 0 4px 3px #3333 !important;
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+#vlibras-ui-texts {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+    width: 0;
+    height: 0;
+    overflow: hidden;
 }
 
 /* --------------------------------------------- */
@@ -85,6 +102,11 @@ body, html {
     -webkit-mask-size: contain;
 }
 
+.fullscreen-btn.fullscreen-exit {
+    mask-image: url('image/fullscreen-exit.svg');
+    -webkit-mask-image: url('image/fullscreen-exit.svg');
+}
+
 /* Sound */
 .sound-btn {
     background-color: var(--color-sound);
@@ -96,6 +118,11 @@ body, html {
     -webkit-mask-position: center;
     mask-size: contain;
     -webkit-mask-size: contain;
+}
+
+.sound-btn.sound-on {
+    mask-image: url('image/sound-on.svg');
+    -webkit-mask-image: url('image/sound-on.svg');
 }
 
 /* Menu */
@@ -213,6 +240,11 @@ body, html {
     border-radius: 15px 0 0 15px;
     background-size: 200% 100%;
     animation: loadingAnimation 1s infinite;
+}
+
+.filler.is-complete {
+    animation: none;
+    background: #00ff00;
 }
 
 @keyframes loadingAnimation {

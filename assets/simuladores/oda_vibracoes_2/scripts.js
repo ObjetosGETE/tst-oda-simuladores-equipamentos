@@ -53,7 +53,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     separation_space_button: separationSpace,
   });
 
-  // 3) Inicializa menu e filtros
+  // 3) Inicializa controles, menu e filtros
+  if (fullscreenBtn) fullscreenBtn.addEventListener("click", toggleFullscreen);
+  if (soundBtn) soundBtn.addEventListener("click", toggleSound);
   initMenu();
   initFilters();
 
@@ -135,10 +137,6 @@ function attachClickSound() {
 // ——— Posicionamento Dinâmico do Container de Controles ———
 function positionControls({ position, offset, separation_space_button }) {
   const ctr = controlsContainer;
-  ctr.style.position = "fixed";
-  ctr.style.margin = "0";
-  ctr.style.display = "flex";
-  ctr.style.flexDirection = "column";
   ctr.style.gap = `${separation_space_button}px`;
   ctr.style.top = `${offset}px`;
   if (position === "SD") {
@@ -279,14 +277,11 @@ function toggleSound() {
 }
 
 function updateSoundIcon() {
+  soundBtn.classList.toggle("sound-on", !isSoundEnabled);
   if (isSoundEnabled) {
-    soundBtn.style.maskImage = "url('image/sound-off.svg')";
-    soundBtn.style.webkitMaskImage = "url('image/sound-off.svg')";
     soundBtn.setAttribute("aria-label", "Mutar som");
     soundBtn.setAttribute("aria-pressed", "true");
   } else {
-    soundBtn.style.maskImage = "url('image/sound-on.svg')";
-    soundBtn.style.webkitMaskImage = "url('image/sound-on.svg')";
     soundBtn.setAttribute("aria-label", "Ativar som");
     soundBtn.setAttribute("aria-pressed", "false");
   }
@@ -305,17 +300,16 @@ function toggleFullscreen() {
 
 function updateFullscreenIcon() {
   if (window.parent !== window) {
-    fullscreenBtn.style.display = "none"; // Oculta o botão de tela cheia se estiver em um iframe
+    fullscreenBtn.classList.add("is-hidden"); // Oculta o botão de tela cheia se estiver em um iframe
     return;
   }
-  if (document.fullscreenElement) {
-    fullscreenBtn.style.maskImage = "url('image/fullscreen-exit.svg')";
-    fullscreenBtn.style.webkitMaskImage = "url('image/fullscreen-exit.svg')";
+  fullscreenBtn.classList.remove("is-hidden");
+  const isFullscreen = Boolean(document.fullscreenElement);
+  fullscreenBtn.classList.toggle("fullscreen-exit", isFullscreen);
+  if (isFullscreen) {
     fullscreenBtn.setAttribute("aria-label", "Sair da tela cheia");
     fullscreenBtn.setAttribute("aria-pressed", "true");
   } else {
-    fullscreenBtn.style.maskImage = "url('image/fullscreen-enter.svg')";
-    fullscreenBtn.style.webkitMaskImage = "url('image/fullscreen-enter.svg')";
     fullscreenBtn.setAttribute("aria-label", "Entrar em tela cheia");
     fullscreenBtn.setAttribute("aria-pressed", "false");
   }
@@ -334,8 +328,7 @@ function updateProgressBar(value) {
   const filler = document.getElementById("progressFiller");
   filler.style.width = `${Math.min(value * 100, 100)}%`;
   if (value >= 1) {
-    filler.style.animation = "none";
-    filler.style.backgroundColor = "#00ff00";
+    filler.classList.add("is-complete");
   }
 }
 
@@ -373,16 +366,16 @@ function debounce(func, wait = 100) {
 // ——— Carrega Unity WebGL ———
 function loadUnity() {
   const loaderScript = document.createElement("script");
-  loaderScript.src = "Build/Build.loader.js";
+  loaderScript.src = 'Build/Build.loader.js';
   loaderScript.async = true;
   loaderScript.onload = () => {
     const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     createUnityInstance(
       document.querySelector("#unityCanvas"),
       {
-        dataUrl: 'Build/Build.data.unityweb',
-        frameworkUrl: 'Build/Build.framework.js.unityweb',
-        codeUrl: 'Build/Build.wasm.unityweb',
+        dataUrl: 'Build/Build.data',
+        frameworkUrl: 'Build/Build.framework.js',
+        codeUrl: 'Build/Build.wasm',
         streamingAssetsUrl: 'StreamingAssets',
         companyName: 'SenacRS',
         productName: 'UnityTemplate2024',
@@ -397,7 +390,7 @@ function loadUnity() {
           unityInstance.SendMessage("AudioManager", "SetMute", 1);
         }
         const loadingBar = document.getElementById("loadingBar");
-        if (loadingBar) loadingBar.style.display = "none";
+        if (loadingBar) loadingBar.classList.add("is-hidden");
         resizeCanvas();
       })
       .catch(alert);
@@ -413,3 +406,5 @@ function AbrirGuardaChuva() {
     return;
   }
 }
+
+window.AbrirGuardaChuva = AbrirGuardaChuva;
